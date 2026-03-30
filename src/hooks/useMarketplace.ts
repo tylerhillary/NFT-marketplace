@@ -177,6 +177,12 @@ export const useMarketplace = () => {
   const mintNFT = useCallback(async (metadataUri: string, mintPrice: string) => {
     if (!walletClient || !address) return;
     
+    if (NFT_MINT_ADDRESS === '0x0000000000000000000000000000000000000000') {
+      const errorMessage = 'NFT contract not configured. Set NEXT_PUBLIC_NFT_CONTRACT in .env.local';
+      setTxState({ isLoading: false, isSuccess: false, error: errorMessage, hash: null });
+      return null;
+    }
+    
     setTxState({ isLoading: true, isSuccess: false, error: null, hash: null });
     
     try {
@@ -207,6 +213,12 @@ export const useMarketplace = () => {
   // Create listing
   const createListing = useCallback(async (nftContract: Address, tokenId: bigint, price: string) => {
     if (!walletClient || !address) return;
+    
+    if (MARKETPLACE_ADDRESS === '0x0000000000000000000000000000000000000000') {
+      const errorMessage = 'Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local';
+      setTxState({ isLoading: false, isSuccess: false, error: errorMessage, hash: null });
+      return null;
+    }
 
     setTxState({ isLoading: true, isSuccess: false, error: null, hash: null });
 
@@ -245,6 +257,12 @@ export const useMarketplace = () => {
   // Buy NFT
   const buyNFT = useCallback(async (nftContract: Address, tokenId: bigint, price: string) => {
     if (!walletClient || !address) return;
+    
+    if (MARKETPLACE_ADDRESS === '0x0000000000000000000000000000000000000000') {
+      const errorMessage = 'Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local';
+      setTxState({ isLoading: false, isSuccess: false, error: errorMessage, hash: null });
+      return null;
+    }
 
     setTxState({ isLoading: true, isSuccess: false, error: null, hash: null });
 
@@ -275,6 +293,12 @@ export const useMarketplace = () => {
   // Cancel listing
   const cancelListing = useCallback(async (nftContract: Address, tokenId: bigint) => {
     if (!walletClient || !address) return;
+    
+    if (MARKETPLACE_ADDRESS === '0x0000000000000000000000000000000000000000') {
+      const errorMessage = 'Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local';
+      setTxState({ isLoading: false, isSuccess: false, error: errorMessage, hash: null });
+      return null;
+    }
 
     setTxState({ isLoading: true, isSuccess: false, error: null, hash: null });
 
@@ -304,6 +328,12 @@ export const useMarketplace = () => {
   // Update listing price
   const updateListing = useCallback(async (nftContract: Address, tokenId: bigint, newPrice: string) => {
     if (!walletClient || !address) return;
+    
+    if (MARKETPLACE_ADDRESS === '0x0000000000000000000000000000000000000000') {
+      const errorMessage = 'Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local';
+      setTxState({ isLoading: false, isSuccess: false, error: errorMessage, hash: null });
+      return null;
+    }
 
     setTxState({ isLoading: true, isSuccess: false, error: null, hash: null });
 

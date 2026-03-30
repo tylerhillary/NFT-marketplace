@@ -26,8 +26,15 @@ export const useMintNFT = () => {
 
   const mint = async (address: `0x${string}`, metadataUri: string, mintPrice: string = '0') => {
     try {
+      const nftContractAddress = process.env.NEXT_PUBLIC_NFT_CONTRACT as `0x${string}` || '0x0000000000000000000000000000000000000000';
+      
+      if (nftContractAddress === '0x0000000000000000000000000000000000000000') {
+        console.error('NFT contract not configured. Set NEXT_PUBLIC_NFT_CONTRACT in .env.local');
+        return;
+      }
+      
       writeContract({
-        address: '0x0000000000000000000000000000000000000000', // Placeholder contract address
+        address: nftContractAddress,
         abi: NFT_ABI,
         functionName: 'safeMint',
         args: [address, metadataUri],

@@ -33,8 +33,15 @@ export const useMarketActions = () => {
   });
 
   const buyNFT = async (nftAddress: `0x${string}`, tokenId: bigint, price: string) => {
+    const marketplaceAddress = process.env.NEXT_PUBLIC_MARKETPLACE_CONTRACT as `0x${string}` || '0x0000000000000000000000000000000000000000';
+    
+    if (marketplaceAddress === '0x0000000000000000000000000000000000000000') {
+      console.error('Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local');
+      return;
+    }
+    
     writeContract({
-      address: '0x0000000000000000000000000000000000000000',
+      address: marketplaceAddress,
       abi: MARKETPLACE_ABI,
       functionName: 'buyItem',
       args: [nftAddress, tokenId],
@@ -43,8 +50,15 @@ export const useMarketActions = () => {
   };
 
   const placeBid = async (nftAddress: `0x${string}`, tokenId: bigint, bidAmount: string) => {
+    const marketplaceAddress = process.env.NEXT_PUBLIC_MARKETPLACE_CONTRACT as `0x${string}` || '0x0000000000000000000000000000000000000000';
+    
+    if (marketplaceAddress === '0x0000000000000000000000000000000000000000') {
+      console.error('Marketplace contract not configured. Set NEXT_PUBLIC_MARKETPLACE_CONTRACT in .env.local');
+      return;
+    }
+    
     writeContract({
-      address: '0x0000000000000000000000000000000000000000',
+      address: marketplaceAddress,
       abi: MARKETPLACE_ABI,
       functionName: 'placeBid',
       args: [nftAddress, tokenId],
