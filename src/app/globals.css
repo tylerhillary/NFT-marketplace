@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #121212;
+  --brand-primary: #7c3aed;
+  --brand-secondary: #f3f4f6;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+body {
+  background-color: white;
+  color: #0f172a;
+}
+
+@theme {
+  --font-inter: var(--font-inter);
+}
+
+@utility section-title {
+  @apply text-2xl font-bold mb-8 text-slate-900;
+}
+
+@layer components {
+  .btn-create {
+    @apply bg-zinc-900 text-white font-mono text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-none border border-zinc-800 hover:bg-zinc-800 transition-all duration-300 active:scale-[0.98] shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)];
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-zinc-900 border border-zinc-200 font-mono text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-none hover:bg-zinc-50 transition-all duration-300 active:scale-[0.98];
+  }
+
+  .card-container {
+    @apply bg-white border border-zinc-100 rounded-none overflow-hidden transition-all duration-500 hover:border-zinc-300 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.02)];
+  }
+
+  .search-bar {
+    @apply bg-zinc-50 border border-zinc-200 px-5 py-2.5 flex items-center gap-3 rounded-none focus-within:border-zinc-400 transition-all;
+  }
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
